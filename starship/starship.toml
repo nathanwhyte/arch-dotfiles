@@ -1,0 +1,79 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+### STARSHIP ###
+
+add_newline = true
+
+[character]
+success_symbol = "[ #](bold green)"
+error_symbol = "[ *](bold red)"
+vimcmd_symbol = "[ V](bold purple)"
+
+[hostname]
+style = "bold yellow"
+ssh_symbol = " "
+ssh_only = true
+
+[status]
+symbol = '!'
+format = ' [$symbol]($style)'
+map_symbol = true
+disabled = false
+
+[username]
+style_user = "bold blue"
+style_root = "bold red"
+format = " [$user]($style) on "
+show_always = true
+
+
+### OTHER ###
+
+[aws]
+symbol = " "
+disabled = true
+
+[bun]
+disabled = true
+
+[cmd_duration]
+disabled = true
+
+[elixir]
+symbol = " "
+# disabled = true
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+
+[golang]
+symbol = " "
+
+[git_status]
+ahead = '⇡${count}'
+diverged = '⇕⇡${ahead_count}⇣${behind_count}'
+behind = '⇣${count}'
+
+[java]
+disabled = true
+
+[nodejs]
+# disabled = true
+
+[package]
+disabled = true
+
+[ruby]
+symbol = " "
+# disabled = true
+
+[rust]
+# disabled = true
+
+[swift]
+disabled = true
+
+[terraform]
+symbol = " "
+# disabled = true

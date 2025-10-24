@@ -1,0 +1,26 @@
+### general
+--windows-filenames
+--no-mtime
+--no-playlist
+--continue
+
+### download options
+--download-archive "/Users/natew/.config/yt-dlp/archive"
+--concurrent-fragments 8
+--resize-buffer
+--buffer-size 10240
+--embed-thumbnail
+--match-filters "duration<?10800"
+--path "/Users/natew/Music/Youtube"
+--output "%(playlist)s/%(title)s.%(ext)s"
+--embed-metadata
+--xattrs
+--no-get-comments
+
+### format options
+--preset-alias mp4
+--preset-alias sleep
+
+### ffmpeg options
+# --extract-audio
+# --audio-quality 0

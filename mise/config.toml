@@ -1,0 +1,18 @@
+[tools]
+erlang = "latest"
+ruby = "3.3.1"
+elixir = "latest"
+usage = "latest"
+rust = "latest"
+java = "latest"
+node = "latest"
+bun = "latest"
+"npm:nodemon" = "latest"
+npm = "latest"
+"npm:@github/copilot" = "latest"
+"npm:@google/gemini-cli" = "latest"
+"npm:@openai/codex" = "latest"
+"npm:yarn" = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]

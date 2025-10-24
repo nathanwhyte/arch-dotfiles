@@ -1,0 +1,24 @@
+### FONT ###
+font-family = "JetBrainsMono Nerd Font"
+font-size = 10
+font-thicken = true
+alpha-blending = "linear-corrected"
+bold-is-bright = true
+
+### THEME ###
+theme = "Van Helsing"
+
+### CURSOR ###
+cursor-style = "bar"
+mouse-hide-while-typing = true
+
+### WINDOW ###
+window-padding-y = 5,5
+window-padding-x = 5,5
+window-padding-balance = true
+window-inherit-working-directory = true
+
+### CLIPBOARD ###
+clipboard-read = "allow"
+clipboard-write = "allow"
+clipboard-trim-trailing-spaces = true
