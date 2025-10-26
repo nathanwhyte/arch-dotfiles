@@ -1,5 +1,5 @@
 return {
-  { dir = vim.fn.expand('$HOME/.config/nvim/themes/dracula_pro') },
+  { dir = vim.fn.expand("$HOME/.config/nvim/themes/dracula_pro") },
   {
     "LazyVim/LazyVim",
     opts = {

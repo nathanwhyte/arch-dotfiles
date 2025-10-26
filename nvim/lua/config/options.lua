@@ -53,8 +53,6 @@ vim.o.inccommand = "split"
 
 vim.o.cursorline = true
 
-vim.opt.smoothscroll = false
-
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.o.scrolloff = 5
 

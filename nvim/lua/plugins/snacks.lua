@@ -16,7 +16,6 @@ return {
         {
           section = "terminal",
           cmd = vim.fn.expand("fortune -s | cowsay -f $HOME/.config/cowsay/elephant.cow"),
-          -- cmd = 'fortune -s | cowsay -f /Users/natew/.config/cowsay/elephant.cow',
           hl = "key",
           height = 30,
           padding = 1,
@@ -52,6 +51,7 @@ return {
     quickfile = { enabled = true },
     rename = { enabled = true },
     scope = { enabled = true },
+    scroll = { enabled = false },
     statuscolumn = { enabled = true },
     util = { enabled = true },
 
