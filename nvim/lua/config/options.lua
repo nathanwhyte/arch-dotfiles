@@ -25,9 +25,7 @@ vim.o.mouse = "a"
 vim.o.showmode = false
 
 -- sync clipboard between OS and Neovim.
-vim.schedule(function()
-  vim.o.clipboard = "unnamedplus"
-end)
+vim.opt.clipboard = "unnamedplus"
 
 vim.o.breakindent = true
 
@@ -52,6 +50,8 @@ vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 vim.o.inccommand = "split"
 
 vim.o.cursorline = true
+
+vim.opt.numberwidth = 3
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.o.scrolloff = 5

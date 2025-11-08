@@ -140,7 +140,7 @@ function! s:h(scope, fg, ...) " bg, attr_list, special
 endfunction
 
 "}}}2
-" Dracula Highlight Groups: {{{2
+" Dracula Highlight Groups: {{{
 
 call s:h('DraculaBgLight', s:none, s:bglight)
 call s:h('DraculaBgLighter', s:none, s:bglighter)
@@ -218,7 +218,9 @@ call s:h('DraculaInlayHint', s:comment, s:bgdark)
 
 call s:h('DraculaURL', s:yellow, s:none ,[s:attrs.underline, s:attrs.italic])
 
-" }}}2
+call s:h('DraculaInlineBlame', s:bglighter, s:subtle, [s:attrs.italic])
+
+" }}}
 
 " }}}
 " User Interface: {{{
@@ -1038,8 +1040,16 @@ if has('nvim')
   " }}}
 
   " folke/snacks.nvim {{{
-  hi! link SnacksPickerTitle       DraculaCyan
-  hi! link SnacksPickerBorder      DraculaComment
+  hi! link SnacksPickerTitle  DraculaCyan
+  hi! link SnacksPickerBorder DraculaComment
+  " }}}
+
+  " f-person/git-blame.nvim {{{
+  hi! link InlineGitBlame DraculaInlineBlame
+  " }}}
+
+  " f-person/git-blame.nvim {{{
+  hi! link InlineGitBlame DraculaInlineBlame
   " }}}
 
 endif

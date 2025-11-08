@@ -3,7 +3,7 @@
 
 return {
   "supermaven-inc/supermaven-nvim",
-  disabled = true,
+  enabled = false,
   config = function()
     require("supermaven-nvim").setup({
       keymaps = {

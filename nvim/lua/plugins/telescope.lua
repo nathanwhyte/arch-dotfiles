@@ -101,22 +101,22 @@ return {
 
     -- searches
     vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = 'Search help/docs tags' })
-    vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = 'Search keymaps' })
+    -- vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = 'Search keymaps' })
     vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = 'Select Telescope search' })
     vim.keymap.set('n', '<leader>sw', builtin.grep_string, { desc = 'Search current word' })
-    vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = 'Grep search' })
+    -- vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = 'Grep search' })
     vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = 'Search diagnostics' })
-    vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = 'Resume search' })
-    vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = 'Resume search' })
-    vim.keymap.set('n', '<leader>sT', '<cmd>TodoTelescope<cr>', { desc = 'Search TODOs.' })
+    -- vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = 'Resume search' })
+    -- vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = 'Resume search' })
+    -- vim.keymap.set('n', '<leader>sT', '<cmd>TodoTelescope<cr>', { desc = 'Search TODOs.' })
 
     -- files
-    vim.keymap.set('n', '<leader>fr', builtin.oldfiles, { desc = 'Recent files' })
-    vim.keymap.set('n', '<leader><space>', builtin.git_files, { desc = 'Project files' })
-    vim.keymap.set('n', '<leader>,', builtin.buffers, { desc = 'Open buffers' })
+    -- vim.keymap.set('n', '<leader>fr', builtin.oldfiles, { desc = 'Recent files' })
+    -- vim.keymap.set('n', '<leader><space>', builtin.git_files, { desc = 'Project files' })
+    -- vim.keymap.set('n', '<leader>,', builtin.buffers, { desc = 'Open buffers' })
 
-    vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Search all files in cwd' })
-    vim.keymap.set('n', '<leader>/', builtin.current_buffer_fuzzy_find, { desc = 'Fuzzy find in current buffer' })
+    -- vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Search all files in cwd' })
+    -- vim.keymap.set('n', '<leader>/', builtin.current_buffer_fuzzy_find, { desc = 'Fuzzy find in current buffer' })
 
     vim.keymap.set('n', '<space>.', function()
       require('telescope').extensions.file_browser.file_browser(require('telescope.themes').get_ivy {

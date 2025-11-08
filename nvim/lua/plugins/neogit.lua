@@ -3,7 +3,7 @@
 
 return {
   "NeogitOrg/neogit",
-  lazy = true,
+  lazy = false,
   dependencies = {
     -- Lua contrib for nvim
     -- https://github.com/nvim-lua/plenary.nvim

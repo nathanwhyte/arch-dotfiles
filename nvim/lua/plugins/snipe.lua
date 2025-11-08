@@ -2,15 +2,20 @@
 -- https://github.com/leath-dub/snipe.nvim
 
 return {
-  'leath-dub/snipe.nvim',
+  "leath-dub/snipe.nvim",
   keys = {
     {
-      'gb',
+      "gb",
       function()
-        require('snipe').open_buffer_menu()
+        require("snipe").open_buffer_menu()
       end,
-      desc = 'Open Snipe buffer menu',
+      desc = "Open Snipe buffer menu",
     },
   },
-  opts = {},
+  opts = {
+    hints = {
+      ---@type string
+      dictionary = "asdfghiop",
+    },
+  },
 }

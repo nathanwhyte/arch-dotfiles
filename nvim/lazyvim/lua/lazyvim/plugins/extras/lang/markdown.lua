@@ -101,7 +101,6 @@ return {
         right_pad = 1,
       },
       heading = {
-        sign = false,
         icons = {},
       },
       checkbox = {
