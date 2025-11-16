@@ -1,0 +1,58 @@
+{
+	"notifications": [
+		{
+			"guid": "abd8061f-1fe2-4b4c-ae45-dbfd2f5baec3",
+			"timestamp": 1762731267780,
+			"read": false,
+			"displayState": "background",
+			"notification": {
+				"message": "You must initialize pass before logging in to Docker Desktop",
+				"icon": "error",
+				"type": "action-result",
+				"operation": "user-log-in",
+				"title": "Unable to log in",
+				"actionText": "Learn how",
+				"action": {
+					"action": "open-credential-store-instructions",
+					"params": {}
+				}
+			}
+		},
+		{
+			"guid": "f9e25e4d-2b78-46ab-9051-997676134e77",
+			"timestamp": 1762832874375,
+			"read": false,
+			"displayState": "background",
+			"notification": {
+				"message": "Sign in to share images and collaborate with your team",
+				"icon": "disconnected",
+				"type": "action-result",
+				"operation": "user-log-in",
+				"actionText": "Sign in",
+				"action": {
+					"action": "open-login",
+					"params": {}
+				},
+				"title": "You are signed out"
+			}
+		},
+		{
+			"guid": "7472b204-53f7-4546-8dd8-22b23a2028d2",
+			"timestamp": 1762832884126,
+			"read": false,
+			"displayState": "background",
+			"notification": {
+				"message": "How was your startup experience with Docker Desktop?",
+				"icon": "campaign",
+				"type": "feedback",
+				"actionText": "Give feedback",
+				"action": {
+					"action": "open-external-url",
+					"params": {
+						"url": "https://docker.qualtrics.com/jfe/form/SV_6AaVyp25bygjirY?DD_Version=4.50.0&Mode=local&Tab=Startup%2BComplete&OS=Linux"
+					}
+				}
+			}
+		}
+	]
+}
