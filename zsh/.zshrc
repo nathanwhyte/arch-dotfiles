@@ -3,7 +3,6 @@ if [ -d "$HOME/.config/emacs/bin" ]; then
     export PATH=$HOME/.config/emacs/bin:$PATH
 fi
 
-
 ### TMUX ###
 export TMUX_CONFIG_DIR="$HOME/.config/tmux"
 
@@ -58,7 +57,6 @@ fi
 ### BAT ###
 export BAT_THEME="Dracula"
 
-# alias -g -- -h="-h 2>&1 | bat --language=help --style=plain"
 alias -g -- --help="--help 2>&1 | bat --language=help --style=plain"
 
 ### STARSHIP ###
@@ -66,7 +64,6 @@ export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 
 ### RIPGREP ###
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/ripgreprc"
-
 
 ##### FROM ZSH-NEWUSER-INSTALL #####
 
@@ -86,7 +83,7 @@ else
 fi
 
 ### AUTOCOMPLETE ###
-# source $(brew --prefix)/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+# source $ZSH_PLUGIN_DIR/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 
 ### SYNTAX HIGHLIGHTING ###
 source $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -106,13 +103,47 @@ export ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
 
 export ZVM_VI_HIGHLIGHT_BACKGROUND="#414d58"
 
+### FZF CURRENT DIRECTORY SEARCH ###
+__fzf_current_dir_select() {
+    setopt localoptions pipefail no_aliases 2> /dev/null
+    local item
+    FZF_DEFAULT_COMMAND="find . -maxdepth 1 -type f -o -type d | sed 's|^\./||' | grep -v '^\.$' | while read item; do if [ -d \"\$item\" ]; then echo \"\$item/\"; else echo \"\$item\"; fi; done" \
+    FZF_DEFAULT_OPTS="--reverse --walker=file,dir,follow,hidden --scheme=path \
+        --height 40% --min-height 20+ --border \
+        --bind=ctrl-z:ignore --bind='ctrl-/:toggle-preview' -m \
+        --preview 'if [ -d {} ]; then eza -la --color=always {}; else bat --color=always --style=numbers {} 2>/dev/null || cat {}; fi' \
+        --preview-window=right:60%:wrap \
+        --prompt='> '" \
+    FZF_DEFAULT_OPTS_FILE='' $(__fzfcmd) "$@" < /dev/tty | while read -r item; do
+        # Remove trailing slash for command line insertion
+        item="${item%/}"
+        echo -n -E "${(q)item} "
+    done
+    local ret=$?
+    echo
+    return $ret
+}
+
+fzf-current-dir-widget() {
+    LBUFFER="${LBUFFER}$(__fzf_current_dir_select)"
+    local ret=$?
+    zle reset-prompt
+    return $ret
+}
+
 function zvm_after_init() {
     ### FZF ###
     source <(fzf --zsh)
     export FZF_DEFAULT_OPTS="--style full"
 
+    # Bind Ctrl+F to current directory search
+    zle     -N            fzf-current-dir-widget
+    bindkey -M emacs '^F' fzf-current-dir-widget
+    bindkey -M vicmd '^F' fzf-current-dir-widget
+    bindkey -M viins '^F' fzf-current-dir-widget
+
     ### SYSTEM CLIPBOARD ###
-    source $ZSH_PLUGIN_DIR/zsh-system-clipboard/zsh-system-clipboard.zsh
+    source $ZSH_PLUGIN_DIR/share/zsh-system-clipboard/zsh-system-clipboard.zsh
 
     ### TELEVISION ###
     source $HOME/.config/television/shell/integration.zsh
@@ -195,7 +226,11 @@ alias gstat="git status -sb"
 alias gcheck="git checkout"
 alias gdiff="git diff"
 
-### NERDFETCH ###
+function gpush() {
+    git push -u origin $(git branch --show-current)
+}
+
+### FASTFETCH ###
 alias neofetch="fastfetch"
 
 ### GREP ###
@@ -233,10 +268,14 @@ alias tvt="tv text"
 
 ### DOCKER ###
 alias dup="docker compose up --build -d"
+alias dupw="docker compose up --build --watch"
 alias ddown="docker compose down"
 alias dwatch="docker compose watch --quiet"
-alias dclean="docker compose down --volumes --remove-orphans"
 alias dreload="docker compose down && docker compose up --build -d"
+alias dbuild="docker compose build"
+alias dbuildnc="docker compose build --no-cache"
+alias dlogs="docker compose logs --follow --tail=100"
+alias dconfig="docker compose config"
 
 ### TERRAFORM ###
 alias tf="terraform"
@@ -244,11 +283,13 @@ alias tf="terraform"
 ### RICH ###
 alias rich="rich --panel rounded -ng -d 1,0,0,0"
 
+### NEOVIM ###
+alias ngit="nvim +Neogit"
+
 ### MISC ###
 alias vi="nvim"
 alias ranger="yazi"
 alias clip="pbcopy"
-alias psql="psql-18"
 
 ### STARSHIP ###
 type starship_zle-keymap-select >/dev/null || \

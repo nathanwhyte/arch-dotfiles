@@ -141,7 +141,7 @@
 	"warp-on-scroll": false,
 	"sort-by-number": true,
 	"show-special": false,
-	"on-click": "$HOME/.local/share/archriot/install/archriot --waybar-workspace-click {name} ",
+	"on-click": "activate ",
 	"on-scroll-up": "hyprctl dispatch workspace e+1 ",
 	"on-scroll-down": "hyprctl dispatch workspace e-1 ",
 	"persistent-workspaces": {
@@ -172,6 +172,7 @@
 		"class<microsoft-edge>": "<span font='11'>󰇩 </span>",
 		"class<Chromium|Thorium|[Cc]hrome>": "<span font='11'>󰊯 </span>",
 		"class<brave-browser|Brave-browser|Brave|brave>": "<span font='11'>󰊯 </span>",
+        "class<qutebrowser|org.qutebrowser|org.qutebrowser.qutebrowser>": "<span font='11'>󰊯 </span>",
 		"class<brave-x.com.*>": "<span font='11'>𝕏 </span>",
 		"class<twitter-x>": "<span font='11'>𝕏 </span>",
 		"class<tor browser>": "<span font='11'> </span>",
@@ -182,6 +183,7 @@
 		"title<.*reddit.*>": "<span font='11'> </span>",
 		"title<.*facebook.*>": "<span font='11'> </span>",
 		"title<.*bsky.*>": "<span font='11'> </span>",
+		"title<.*bluesky.*>": "<span font='11'> </span>",
 		"title<.*github.*>": "<span font='11'> </span>",
 		"class<.*brave-github\\.app__.*>": "<span font='11'> </span>",
 		"class<^brave-github\\.app__-Default$>": "<span font='11'> </span>",
@@ -206,7 +208,7 @@
 		// --- DEV TOOLS ---
 		// 10 alternative icon suggestions for Zed:
 		// ⚡ 󰓕 󰆼 󰘦 󰤌 󰝤 󰩃 󰢩 󰊄 󰂺 ☡ ≡
-		"class<VSCode|code-url-handler|code-oss|codium|codium-url-handler|VSCodium>": "<span font='11'>󰨞 </span>",
+		"class<VSCode|code-url-handler|code-oss|codium|codium-url-handler|VSCodium|Code>": "<span font='11'>󰨞 </span>",
 		"class<dev.zed.Zed|dev.zed.Zed-Preview>": "<span font='12'>☡ </span>",
 		"class<codeblocks>": "<span font='11'>󰘦 </span>",
 		"class<geany>": "<span font='11'>󰈙 </span>",
@@ -337,6 +339,7 @@
 		"class<timeshift-gtk>": "<span font='11'>󰣜 </span>",
 		"class<baobab|org.gnome.baobab>": "<span font='11'>󰋊 </span>",
 		"class<htop|btop|gotop>": "<span font='11'>󰍹 </span>",
+		"title<htop|btop|gotop>": "<span font='11'>󰍹 </span>",
 		"class<lxtask>": "<span font='11'>󰍹 </span>",
 		"class<nm-connection-editor>": "<span font='11'>󰤨 </span>",
 		"class<wicd>": "<span font='11'>󰤨 </span>",

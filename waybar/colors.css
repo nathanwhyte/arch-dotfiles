@@ -2,22 +2,28 @@
 /* Waybar @define-color syntax for Dynamic Theming System */
 /* This file is the single source of truth for all ArchRiot colors */
 
-/* Static CypherRiot Colors */
+/* Primary CypherRiot Colors */
 @define-color primary_color #7aa2f7;
 @define-color accent_color #bb9af7;
 @define-color secondary_color #9d7bd8;
+
+/* Background Colors */
 @define-color background_primary #0a0b10;
 @define-color background_secondary #0f1016;
 @define-color background_tertiary #1a1b26;
 @define-color background_sidebar #16161e;
 @define-color background_surface #292e42;
+
+/* Foreground/Text Colors */
 @define-color foreground_primary #c0caf5;
 @define-color foreground_secondary #a9b1d6;
 @define-color foreground_dim #565f89;
+
+/* Interactive Elements */
 @define-color border_active #89b4fa;
 @define-color border_inactive #414868;
 
-/* Semantic Colors (Always Static) */
+/* Semantic Colors (Keep Static) */
 @define-color success_color #9ece6a;
 @define-color warning_color #e0af68;
 @define-color error_color #f7768e;
@@ -57,5 +63,3 @@
 /* Dynamic Theming Flag */
 /* This will be modified by the theming system */
 /* dynamic_theming_enabled: false */
-
-/* End of ArchRiot Color Definitions */
